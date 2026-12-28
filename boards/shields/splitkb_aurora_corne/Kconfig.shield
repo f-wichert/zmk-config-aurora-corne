@@ -1,0 +1,4 @@
+# Keyless USB dongle for the splitkb.com Aurora Corne.
+# The halves themselves come from ZMK's own splitkb_aurora_corne shield.
+config SHIELD_SPLITKB_AURORA_CORNE_DONGLE
+    def_bool $(shields_list_contains,splitkb_aurora_corne_dongle)
