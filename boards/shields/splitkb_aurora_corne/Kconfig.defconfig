@@ -36,4 +36,25 @@ if BOARD_NRF52840_MDK_USB_DONGLE
 config ZMK_BOARD_COMPAT
     default y
 
+# Persistent settings storage (BLE bonds with the halves, BT profiles, ...),
+# like ZMK's own nice_nano board enables it. Zephyr's board definition does
+# not, which leaves settings in RAM only: the dongle forgets the halves when
+# it is unplugged. NVS uses the board's storage_partition (0xcc000, 16 KB).
+# Set here (not only in the dongle .conf) so settings_reset also gets a
+# settings backend it can actually erase.
+config FLASH
+    default y
+
+config FLASH_PAGE_LAYOUT
+    default y
+
+config FLASH_MAP
+    default y
+
+config MPU_ALLOW_FLASH_WRITE
+    default y
+
+config NVS
+    default y
+
 endif # BOARD_NRF52840_MDK_USB_DONGLE
