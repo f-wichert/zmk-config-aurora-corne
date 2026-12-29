@@ -23,6 +23,13 @@ include:
   # plugged into the PC; both halves connect to it as peripherals.
   - board: nrf52840_mdk_usb_dongle
     shield: splitkb_aurora_corne_dongle
+  # Same dongle firmware with a log on a USB serial (COM) port, for debugging.
+  # The startup delay keeps boot messages until a terminal has opened the port.
+  - board: nrf52840_mdk_usb_dongle
+    shield: splitkb_aurora_corne_dongle
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=8000 -DCONFIG_LOG_BUFFER_SIZE=16384
+    artifact-name: splitkb_aurora_corne_dongle_logging-nrf52840_mdk_usb_dongle-zmk
   - board: nice_nano//zmk
     shield: splitkb_aurora_corne_left
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
